@@ -1,0 +1,20 @@
+[project]
+name = "semantic-diffusion-echo-dehazing"
+version = "0.1.0"
+description = "Semantic Diffusion Posterior Sampling for Cardiac Ultrasound Dehazing"
+readme = ".github/README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "zea[jax]==0.1.9",
+    "keras>=3.12",
+    "tyro",
+    "optuna",
+    "gradio",
+    "tensorflow",
+]
+
+[project.optional-dependencies]
+eval = ["torch", "torchvision", "pytorch-fid"]
+
+[tool.uv]
+package = false
