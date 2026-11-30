@@ -11,3 +11,4 @@ sweep_results/
 __pycache__
 input/
 output/
+.venv

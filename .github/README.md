@@ -31,18 +31,13 @@
 
 The algorithm is implemented using Keras with JAX backend. Furthermore it heavily relies on the [zea ultrasound library](https://github.com/tue-bmd/zea).
 
-Either install the following in your Python environment, or use the [Dockerfile](./Dockerfile) provided in this repository.
+Install with [uv](https://docs.astral.sh/uv/) (Python>=3.11), or use the [Dockerfile](./Dockerfile) provided in this repository.
 
 ```bash
-# requires Python>=3.10 environment
-pip install -r requirements.txt
+uv sync
 ```
 
-Also install [JAX](https://github.com/google/jax#installation). Note this can vary depending on your system.
-
-```bash
-pip install jax[cuda12]
-```
+This installs JAX with CUDA 12 support on Linux and CPU-only JAX elsewhere. Add `--extra eval` for the evaluation dependencies (PyTorch, FID).
 
 > [!NOTE]
 > Although the code was primarily tested with JAX as the Keras backend, TensorFlow and PyTorch should also work.
@@ -52,19 +47,19 @@ pip install jax[cuda12]
 Some example images are downloaded in the [./assets](./assets) folder. The models are automatically downloaded from the [Hugging Face Model Hub](https://huggingface.co/collections/tristan-deep/semantic-diffusion-posterior-sampling-for-cardiac-ultrasound-68a70559a7f719c7e6bd5788).
 
 ```bash
-python main.py --input-folder ./assets --output-folder ./temp
+uv run main.py --input-folder ./assets --output-folder ./temp
 ```
 
 You can also dehaze frames directly from the [DehazingEcho2025 dataset](https://huggingface.co/datasets/zeahub/DehazingEcho2025) (or any local [zea](https://github.com/tue-bmd/zea) file):
 
 ```bash
-python main.py --input-folder hf://zeahub/DehazingEcho2025/noisy/patient-1-4C.hdf5 --frames 0 1 2 --output-folder ./temp
+uv run main.py --input-folder hf://zeahub/DehazingEcho2025/noisy/patient-1-4C.hdf5 --frames 0 1 2 --output-folder ./temp
 ```
 
 Alternatively, you can use the Gradio app provided in this repository to interact with the model via a web interface. To launch the app, run:
 
 ```bash
-python app.py
+uv run app.py
 ```
 
 <p align="center">
@@ -76,7 +71,7 @@ python app.py
 Put 256 × 256 PNG images in `./input` and run:
 
 ```bash
-python benchmark.py --input-folder ./input --output-folder ./output --batch-size 8
+uv run benchmark.py --input-folder ./input --output-folder ./output --batch-size 8
 ```
 
 The models are loaded and warmed up first, then each batch is timed (excluding disk I/O). The dehazed images are saved to `./output` with the original file names, and the script reports the GPU, ms/batch, ms/frame and FPS. Results do not depend on the batch size.
