@@ -437,7 +437,7 @@ def main(
 
     Args:
         input_folder: Folder with PNG images, or a zea file (local or
-            ``hf://``), e.g. ``hf://zeahub/DehazingEcho2025/noisy/patient-1-4C.hdf5``.
+            ``hf://``), e.g. ``hf://zeahub/DehazingEcho2025/train/noisy/patient-1-4C.hdf5``.
         output_folder: Folder to save the dehazed PNG images to.
         frames: Frame indices (0-based) to dehaze when reading a zea file.
             Defaults to all frames.

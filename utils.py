@@ -183,7 +183,7 @@ def load_zea_frames(path, frames=None):
 
     Args:
         path (str): Local path or Hugging Face path, e.g.
-            ``hf://zeahub/DehazingEcho2025/noisy/patient-1-4C.hdf5``.
+            ``hf://zeahub/DehazingEcho2025/train/noisy/patient-1-4C.hdf5``.
         frames (list[int], optional): Frame indices (0-based) to load.
             Defaults to all frames.
 
