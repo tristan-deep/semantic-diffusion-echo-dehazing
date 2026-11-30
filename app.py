@@ -15,14 +15,14 @@ CONFIG_PATH = "configs/semantic_dps.yaml"
 SLIDER_CONFIG_PATH = "configs/slider_params.yaml"
 ASSETS_DIR = "assets"
 DATASET = "hf://zeahub/DehazingEcho2025"
-DEFAULT_ZEA_FILE = f"{DATASET}/noisy/patient-1-4C.hdf5"
+DEFAULT_ZEA_FILE = f"{DATASET}/train/noisy/patient-1-4C.hdf5"
 # Example frames (file, 0-based frame index) from the DehazingEcho2025 dataset.
 EXAMPLE_FRAMES = [
-    ("noisy/patient-46-4C.hdf5", 56),
-    ("noisy/patient-47-4C.hdf5", 58),
-    ("noisy/patient-38-4C.hdf5", 8),
-    ("noisy/patient-1-4C.hdf5", 1),
-    ("noisy/patient-21-4C.hdf5", 20),
+    ("train/noisy/patient-46-4C.hdf5", 56),
+    ("train/noisy/patient-47-4C.hdf5", 58),
+    ("train/noisy/patient-38-4C.hdf5", 8),
+    ("train/noisy/patient-1-4C.hdf5", 1),
+    ("train/noisy/patient-21-4C.hdf5", 20),
 ]
 DEVICE = None
 
@@ -258,7 +258,7 @@ with gr.Blocks() as demo:
     with gr.Accordion("Load a frame from a zea file", open=False):
         gr.Markdown(
             "Any file from the [DehazingEcho2025 dataset]"
-            "(https://huggingface.co/datasets/zeahub/DehazingEcho2025/tree/main/noisy)"
+            "(https://huggingface.co/datasets/zeahub/DehazingEcho2025/tree/main)"
             " (`hf://`) or a local `.hdf5` file. Press Enter or change the frame to load."
         )
         with gr.Row():
